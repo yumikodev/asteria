@@ -5,7 +5,7 @@ import { routes } from "@/providers/neo-ws";
 import { Asteroid, NeoFeed } from "@/types/neo-ws-types";
 
 export async function getNeoFeed(options?: IAppendAPIKeyOptions) {
-  const res = await fetch(await appendAPIKey(routes.feed, options));
+  const res = await fetch(appendAPIKey(routes.feed, options));
 
   if (!res.ok) throw new Error(await res.text());
 

@@ -1,6 +1,14 @@
 import { getNeoFeed } from "@/actions/getFeed";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { IAppendAPIKeyOptions } from "@/lib/append-key";
+import AsteroidList from "./_components/AsteroidList";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default async function Home({
   searchParams,
@@ -17,7 +25,7 @@ export default async function Home({
   const result = await getNeoFeed(options);
 
   return (
-    <div className="flex flex-col w-full h-full items-center justify-center container mx-auto">
+    <div className="flex flex-col w-full items-center justify-center">
       <h1 className="text-8xl font-extralight">Asteria</h1>
       <p className="mb-8">
         Una amigable página web para visualizar asteroides de la NASA usando{" "}
@@ -26,7 +34,7 @@ export default async function Home({
         </a>
       </p>
 
-      <Card>
+      <Card className="mb-8">
         <CardHeader>
           <CardTitle className="text-center">Resumen de asteroides</CardTitle>
         </CardHeader>
@@ -53,6 +61,45 @@ export default async function Home({
           </div>
         </CardContent>
       </Card>
+
+      <Tabs defaultValue="all">
+        <TabsList>
+          <TabsTrigger value="all">Todos</TabsTrigger>
+          <TabsTrigger value="hazardous">Peligrosos</TabsTrigger>
+          <TabsTrigger value="sentry">Monitoreados</TabsTrigger>
+        </TabsList>
+        <TabsContent value="all" className="w-full">
+          <AsteroidList asteroids={result.asteroids} />
+        </TabsContent>
+        <TabsContent value="hazardous" className="w-full">
+          <Card>
+            <CardHeader>
+              <CardTitle>Analytics</CardTitle>
+              <CardDescription>
+                Track performance and user engagement metrics. Monitor trends
+                and identify growth opportunities.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="text-sm text-muted-foreground">
+              Page views are up 25% compared to last month.
+            </CardContent>
+          </Card>
+        </TabsContent>
+        <TabsContent value="sentry" className="w-full">
+          <Card>
+            <CardHeader>
+              <CardTitle>Reports</CardTitle>
+              <CardDescription>
+                Generate and download your detailed reports. Export data in
+                multiple formats for analysis.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="text-sm text-muted-foreground">
+              You have 5 reports ready and available to export.
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

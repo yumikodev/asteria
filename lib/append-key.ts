@@ -6,7 +6,7 @@ export interface IAppendAPIKeyOptions {
 export function appendAPIKey(
   url: string,
   options?: IAppendAPIKeyOptions,
-): Promise<string> {
+): string {
   const searchParams = new URLSearchParams({
     api_key: process.env.API_KEY!,
   });
@@ -16,5 +16,5 @@ export function appendAPIKey(
     searchParams.append("end_date", options.endDate);
   }
 
-  return Promise.resolve(`${url}?${searchParams.toString()}`);
+  return `${url}?${searchParams.toString()}`;
 }
